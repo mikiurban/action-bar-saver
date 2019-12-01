@@ -9,9 +9,13 @@ local L = ABS.L
 local restoreErrors, spellCache, macroCache, macroNameCache, highestRanks = {}, {}, {}, {}, {}
 local playerClass
 
+local MAX_MACROS = 54
+local MAX_CHAR_MACROS = 18
+local MAX_GLOBAL_MACROS = 36
 local MAX_ACTION_BUTTONS = 144
 local POSSESSION_START = 121
 local POSSESSION_END = 132
+
 local MAX_CHAR_MACROS = MAX_CHARACTER_MACROS
 local MAX_GLOBAL_MACROS = MAX_ACCOUNT_MACROS
 local MAX_MACROS = MAX_CHAR_MACROS + MAX_GLOBAL_MACROS
@@ -82,7 +86,7 @@ function ABS:SaveProfile(name)
 			-- Save a spell
 			elseif( type == "spell" and id > 0 ) then
 			    local spellName, spellStance = GetSpellInfo(id)
-				if( spellName and spellStance ) then
+				if( spellName or spellStance ) then
 					set[actionID] = string.format("%s|%d|%s|%s|%s|%s", type, id, "", spellName, spellStance or "", extraID or "")
 				end
 			-- Save a macro
